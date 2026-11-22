@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>media capture helper</title>
+<!-- Media capture only (tools/capture-media.sh): stores ?prog= as the draft of
+     level ?level=N through the game's own SaveStore, then shows the game with
+     the remaining params in a full-window iframe (headless --screenshot does
+     not follow redirects). Avoids &code=, which also opens the Lab importer. -->
+<body style="margin:0"><script type="module">
+import { SaveStore } from '../src/game/save.js';
+import { LEVELS } from '../src/game/levels.js';
+const p = new URLSearchParams(location.search);
+const lvl = LEVELS[Number(p.get('level')) - 1];
+new SaveStore(localStorage).setDraft(lvl.id, p.get('prog') || '');
+p.delete('prog');
+const f = document.createElement('iframe');
+f.src = '../index.html?' + p.toString();
+f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0';
+document.body.append(f);
+</script>
