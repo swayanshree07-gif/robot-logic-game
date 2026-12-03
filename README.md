@@ -108,8 +108,8 @@ level after a win. Tab / Shift+Tab indent, Enter keeps indentation.
 
 **Saving:** progress lives in one versioned localStorage record,
 `ferrolab.save` (`src/game/save.js`): best record per level, drafts,
-breakpoints, settings (speed, editor mode) and the last level opened. Saves
-from before Day 11 (loose `ferrolab.best.*`, `stars.*`, `draft.*`, … keys) are
+breakpoints, settings (speed, editor mode) and the last level opened. Older
+saves (loose `ferrolab.best.*`, `stars.*`, `draft.*`, … keys) are
 imported once and left in place. A damaged save is copied to
 `ferrolab.save.bad` and a fresh one started; a save written by a newer version
 is never overwritten; if storage is full or blocked the game keeps going and
@@ -338,7 +338,7 @@ Levels are grouped into worlds (`src/game/levels.js` → `WORLDS`, `LEVELS`).
   every robot is needed, and that signal-free versions fail.
   ![Crew level 5-1 solved](docs/media/crew.png)
   *5-1 Hold the Door: Pip and Bolt each run their own program and use signals.*
-- The Day 1–4 prototypes are no longer in the level list; they stay in
+- The early prototype levels are no longer in the level list; they stay in
   `PROTOTYPES` / `ALL_LEVELS` as test fixtures.
 
 ![Solver optimum vs par vs solution for all 40 levels](docs/media/par-chart.png)
@@ -346,6 +346,8 @@ Levels are grouped into worlds (`src/game/levels.js` → `WORLDS`, `LEVELS`).
 *From `node scripts/level-report.mjs`: per level, the BFS solver's optimum
 steps (dots), the par, the shipped solution's steps, and its size. Gaps between
 dot and bars are levels where a general (sensing) program must cost extra steps.*
+
+<details><summary>What the level tests check</summary>
 
 `test/levels.test.js` checks per world that every solution wins, tools unlock
 in order (nothing learned is taken away; each new command is used), the
@@ -375,6 +377,8 @@ win fanfare with one chime per star, silent reset).
 `test/code-mode.test.js` covers Text ⇄ Blocks: every solution switches to blocks
 unchanged and still wins, and can be built from its level's own tile tray. Par format:
 `par: { steps, size }` (optional, validated by `level.js`).
+
+</details>
 
 ## Layout
 Architecture: pure logic modules (tested by `node --test`) under a thin
@@ -456,22 +460,15 @@ flowchart TD
 - `test/` — `node --test` suites; `scripts/` — check scripts
 
 ## Status
-
-**Day 30 of 30: finished (v1.0).** All 40 levels in 5 worlds are built and
-proved solvable (solver + shipped solutions on all 92 test floors), with a
-text and block editor, step debugger (breakpoints, step over/out, call stack,
-memory, crew view), medals and stars, hints with solver routes, story beats,
-the Lab level editor with `FL1` share codes and `?code=` links, synthesized
-sound, saved progress and settings, the
-[Cog reference](docs/cog-reference.md), the
-[level design guide](docs/level-design.md) and an in-game **? Help** dialog.
-`node scripts/demo.mjs` is a scripted walkthrough; the
+**v1.0, complete.** All 40 levels in 5 worlds are proved solvable (BFS solver
+plus shipped solutions on all 92 test floors), and `node --test test/` covers
+the language, VM, world, levels, saving, sound, editors and the Lab.
+`node scripts/demo.mjs` gives a scripted walkthrough; the
 [release checklist](docs/release-checklist.md) lists the final checks.
-Screenshots are in `docs/`; README media in `docs/media/` is regenerated
-with `tools/capture-media.sh` then `.venv/bin/python tools/make-media.py`
-(needs Firefox, matplotlib, Pillow).
+README media in `docs/media/` is regenerated with `tools/capture-media.sh`
+then `python3 tools/make-media.py` (needs Firefox, matplotlib, Pillow).
 
-Known gaps: Share/Import buttons are unit-tested and screenshot-checked but
-were never clicked by a person in a real browser; win confetti is not visible
-in headless screenshots; 4 crew floors in World 5 are proved by their shipped
-solution, not by a solver optimum (search capped).
+**Known limitations:** Share/Import are unit-tested and screenshot-checked but
+not yet tried by hand in a real browser; win confetti doesn't show in headless
+screenshots; 4 crew floors in World 5 are proved by their shipped solution, not
+by a solver optimum (search capped).
