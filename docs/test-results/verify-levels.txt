@@ -1,0 +1,52 @@
+
+Boot Sequence
+  ok   w1-1        par 6   opt 6/sol 6
+  ok   w1-2        par 13  opt 13/sol 13
+  ok   w1-3        par 20  opt 20/sol 20
+  ok   w1-4        par 21  opt 21/sol 21
+  ok   w1-5        par 9   opt 9/sol 9
+  ok   w1-6        par 36  opt 36/sol 36
+  ok   w1-7        par 16  opt 16/sol 16
+  ok   w1-8        par 29  opt 29/sol 31
+
+Sensor Calibration
+  ok   w2-1        par 9   opt 9/sol 9, opt 6/sol 6, opt 10/sol 10
+  ok   w2-2        par 9   opt 9/sol 9, opt 5/sol 5, opt 11/sol 11
+  ok   w2-3        par 11  opt 11/sol 11, opt 12/sol 12, opt 11/sol 11
+  ok   w2-4        par 15  opt 15/sol 15, opt 21/sol 21, opt 13/sol 13
+  ok   w2-5        par 10  opt 9/sol 10, opt 10/sol 13, opt 4/sol 15
+  ok   w2-6        par 53  opt 53/sol 53, opt 33/sol 33, opt 55/sol 55
+  ok   w2-7        par 40  opt 34/sol 40, opt 16/sol 16, opt 24/sol 48
+  ok   w2-8        par 25  opt 25/sol 25, opt 21/sol 21, opt 31/sol 31
+
+Assembly Line
+  ok   w3-1        par 17  opt 17/sol 17
+  ok   w3-2        par 21  opt 21/sol 21, opt 20/sol 21, opt 12/sol 12
+  ok   w3-3        par 13  opt 13/sol 13, opt 7/sol 7, opt 21/sol 21
+  ok   w3-4        par 15  opt 12/sol 15, opt 9/sol 15, opt 10/sol 10
+  ok   w3-5        par 47  opt 47/sol 47, opt 33/sol 33, opt 61/sol 61
+  ok   w3-6        par 12  opt 5/sol 12, opt 6/sol 6, opt 10/sol 10
+  ok   w3-7        par 12  opt 12/sol 12, opt 13/sol 13, opt 11/sol 11
+  ok   w3-8        par 29  opt 29/sol 29, opt 7/sol 7, opt 67/sol 67
+
+Maze Wing
+  ok   w4-1        par 30  opt 30/sol 30, opt 15/sol 27, opt 35/sol 35
+  ok   w4-2        par 71  opt 55/sol 71, opt 57/sol 69, opt 52/sol 54
+  ok   w4-3        par 32  opt 32/sol 32, opt 15/sol 27, opt 28/sol 28
+  ok   w4-4        par 69  opt 23/sol 69, opt 33/sol 47, opt 19/sol 63
+  ok   w4-5        par 11  opt 11/sol 11, opt 11/sol 11, opt 11/sol 19
+  ok   w4-6        par 17  opt 13/sol 17, opt 9/sol 13, opt 9/sol 9
+  ok   w4-7        par 64  opt 57/sol 64, opt 61/sol 73, opt 48/sol 48
+  ok   w4-8        par 98  opt 87/sol 98, opt 68/sol 82, opt 77/sol 89
+
+Swarm Floor
+  ok   w5-1   crew par 14  opt 14/sol 14, opt 16/sol 16, opt 14/sol 14
+  ok   w5-2   crew par 25  opt 21/sol 25, opt 17/sol 21, opt 25/sol 29
+  ok   w5-3   crew par 81  opt 38/sol 81, by solution/sol 87, opt 41/sol 87
+  ok   w5-4   crew par 33  opt 9/sol 33
+  ok   w5-5   crew par 21  by solution/sol 21
+  ok   w5-6   crew par 20  opt 11/sol 20
+  ok   w5-7   crew par 80  by solution/sol 80
+  ok   w5-8   crew par 28  by solution/sol 28
+
+92 floors: 88 proved by solver optimum, 4 by the shipped solution (search capped). 0 level(s) failed. 112.2s

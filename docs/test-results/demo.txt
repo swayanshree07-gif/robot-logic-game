@@ -1,0 +1,132 @@
+Ferrolab demo — 5 worlds, 40 levels
+
+== Boot Sequence / w1-3: About Face
+  Pip parked nose-first against the wall. Turn around, then take the long way round to the pad.
+    ##########
+    #<.......#
+    ########.#
+    #G.......#
+    ##########
+    | right
+    | right
+    | move 7
+    | right
+    | move 2
+    | right
+    | move 7
+  Finished in 20 steps with 7 lines of code.  ★★★
+  ok   w1-3 solution wins
+
+== Sensor Calibration / w2-3: Scattered Bolts
+  Bolts have rolled into the service hall, in different places on every floor. `if item … end` runs its body only when Pip is over a part. The hopper holds three.
+    ############
+    #>.o..o..o.#
+    ############
+    | while clear
+    |   move
+    |   if item
+    |     grab
+    |   end
+    | end
+  Finished in 11 steps with 4 lines of code.  ★★★
+  ok   w2-3 solution wins
+
+== Assembly Line / w3-3: Odometer
+  The bin sensor is out for repair. Pip has memory now: `set n 0` stores a number, `add n 1` counts, and `while n > 0` checks it. Count the tiles to the part, then walk the same count back — the bin is one tile behind where Pip starts.
+    #############
+    #..B>...o...#
+    #############
+    | while not item
+    |   move
+    |   add n 1
+    | end
+    | grab
+    | right
+    | right
+    | move
+    | while n > 0
+    |   move
+    |   sub n 1
+    | end
+    | drop
+  Finished in 13 steps with 11 lines of code.  ★★★
+  ok   w3-3 solution wins
+
+== Maze Wing / w4-3: Left-Hand Wing
+  Pip's right range finder is fried. No problem: the left hand works just as well, mirrored. Keep your left hand on the wall.
+    #########
+    #G..#..>#
+    ###.#.###
+    #...#...#
+    #.#####.#
+    #.......#
+    #########
+    | while not goal
+    |   if clear_left
+    |     left
+    |     move
+    |   elif clear
+    |     move
+    |   else
+    |     right
+    |   end
+    | end
+  Finished in 32 steps with 8 lines of code.  ★★★
+  ok   w4-3 solution wins
+
+== Swarm Floor / w5-3: Bucket Brigade
+  The corridor is too narrow to pass. Bolt fetches parts and drops them on the yellow hand-off tile; Pip takes them from there to the bin. Neither may step onto the yellow tile while the other is using it.
+    ############
+    #B...>y>ooo#
+    ############
+  robot 1:
+    | send free
+    | repeat 3
+    |   wait ready
+    |   move
+    |   grab
+    |   right
+    |   right
+    |   while not bin
+    |     move
+    |   end
+    |   drop
+    |   right
+    |   right
+    |   move 4
+    |   send free
+    | end
+  robot 2:
+    | repeat 3
+    |   wait free
+    |   while not item
+    |     move
+    |   end
+    |   grab
+    |   right
+    |   right
+    |   while not yellow
+    |     move
+    |   end
+    |   drop
+    |   right
+    |   right
+    |   move
+    |   send ready
+    | end
+  Finished in 81 steps with 28 lines of code.  ★★★
+  ok   w5-3 solution wins
+
+== Share code round trip
+  FL1.eyJuYW1lIjoiQWJvdXQgRmFjZSIsImJyaWVmIjoiUGlwIHBhcmtlZCBu… (656 chars)
+  ok   decoded map matches
+  ok   damaged code rejected
+
+== Solver proof (quick caps)
+  ok   w1-3: solver
+  ok   w2-3: solver, solver, solver
+  ok   w3-3: solver, solver, solver
+  ok   w4-3: solver, solver, solver
+  ok   w5-3: solution, solution, solution
+
+Demo complete: all checks passed.

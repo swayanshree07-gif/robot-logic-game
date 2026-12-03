@@ -1,0 +1,1540 @@
+TAP version 13
+# Subtest: sprites are well-formed and the right size
+ok 1 - sprites are well-formed and the right size
+  ---
+  duration_ms: 5.999142
+  ...
+# Subtest: four distinct facings; west mirrors east
+ok 2 - four distinct facings; west mirrors east
+  ---
+  duration_ms: 0.274203
+  ...
+# Subtest: Pip leaves the tile corners free so a goal pad stays visible
+ok 3 - Pip leaves the tile corners free so a goal pad stays visible
+  ---
+  duration_ms: 3.32185
+  ...
+# Subtest: eachPixel visits only opaque pixels with colours
+ok 4 - eachPixel visits only opaque pixels with colours
+  ---
+  duration_ms: 0.60667
+  ...
+# Subtest: layout scales by whole art pixels and centres the board
+ok 5 - layout scales by whole art pixels and centres the board
+  ---
+  duration_ms: 5.66293
+  ...
+# Subtest: tileHash is deterministic, in range and varied
+ok 6 - tileHash is deterministic, in range and varied
+  ---
+  duration_ms: 0.473665
+  ...
+# Subtest: wallMask reads neighbours (outside counts as wall)
+ok 7 - wallMask reads neighbours (outside counts as wall)
+  ---
+  duration_ms: 0.251678
+  ...
+# Subtest: easing and tween lengths
+ok 8 - easing and tween lengths
+  ---
+  duration_ms: 0.266651
+  ...
+# Subtest: Animator tweens a move and snaps on a new world
+ok 9 - Animator tweens a move and snaps on a new world
+  ---
+  duration_ms: 4.053888
+  ...
+# Subtest: Animator: turns swap facing halfway with a hop; bumps lurch and return
+ok 10 - Animator: turns swap facing halfway with a hop; bumps lurch and return
+  ---
+  duration_ms: 2.054568
+  ...
+# Subtest: Animator with zero duration snaps immediately (instant speed / reduced motion)
+ok 11 - Animator with zero duration snaps immediately (instant speed / reduced motion)
+  ---
+  duration_ms: 0.238797
+  ...
+# Subtest: cue table is well-formed
+ok 12 - cue table is well-formed
+  ---
+  duration_ms: 3.111189
+  ...
+# Subtest: no context until unlock; unlock resumes a suspended context once created
+ok 13 - no context until unlock; unlock resumes a suspended context once created
+  ---
+  duration_ms: 1.375628
+  ...
+# Subtest: without WebAudio the engine stays silent and never throws
+ok 14 - without WebAudio the engine stays silent and never throws
+  ---
+  duration_ms: 0.559716
+  ...
+# Subtest: playing a cue builds one source per voice, all routed through the master gain
+ok 15 - playing a cue builds one source per voice, all routed through the master gain
+  ---
+  duration_ms: 5.624705
+  ...
+# Subtest: every cue plays on a stub without errors
+ok 16 - every cue plays on a stub without errors
+  ---
+  duration_ms: 1.328759
+  ...
+# Subtest: rate limit and voice cap
+ok 17 - rate limit and voice cap
+  ---
+  duration_ms: 0.918439
+  ...
+# Subtest: volume, mute and the master level
+ok 18 - volume, mute and the master level
+  ---
+  duration_ms: 0.615983
+  ...
+# Subtest: ambient hum follows the hum setting and mute, and fades out
+ok 19 - ambient hum follows the hum setting and mute, and fades out
+  ---
+  duration_ms: 0.658013
+  ...
+# Subtest: world events map to cues; fast speeds only voice bumps
+ok 20 - world events map to cues; fast speeds only voice bumps
+  ---
+  duration_ms: 1.074697
+  ...
+# Subtest: SoundCues follows a real PlaySession: steps, win fanfare with stars, silence on reset
+ok 21 - SoundCues follows a real PlaySession: steps, win fanfare with stars, silence on reset
+  ---
+  duration_ms: 8.044422
+  ...
+# Subtest: SoundCues: a bump replaces the fail cue; a breakpoint pause chimes once
+ok 22 - SoundCues: a bump replaces the fail cue; a breakpoint pause chimes once
+  ---
+  duration_ms: 2.380672
+  ...
+# Subtest: sound settings persist through SaveStore and survive a progress reset
+ok 23 - sound settings persist through SaveStore and survive a progress reset
+  ---
+  duration_ms: 8.933237
+  ...
+# Subtest: every level solution survives text -> blocks -> text unchanged
+ok 24 - every level solution survives text -> blocks -> text unchanged
+  ---
+  duration_ms: 26.831596
+  ...
+# Subtest: every level still wins with its solution rebuilt from blocks
+ok 25 - every level still wins with its solution rebuilt from blocks
+  ---
+  duration_ms: 28.735208
+  ...
+# Subtest: round trip keeps comments, blank lines and meaning; only layout is normalised
+ok 26 - round trip keeps comments, blank lines and meaning; only layout is normalised
+  ---
+  duration_ms: 0.925371
+  ...
+# Subtest: conditions print with only the parentheses they need
+ok 27 - conditions print with only the parentheses they need
+  ---
+  duration_ms: 1.02438
+  ...
+# Subtest: render maps each block path to its line
+ok 28 - render maps each block path to its line
+  ---
+  duration_ms: 0.245066
+  ...
+# Subtest: insert, remove, update never mutate their input
+ok 29 - insert, remove, update never mutate their input
+  ---
+  duration_ms: 1.311516
+  ...
+# Subtest: moveBlock handles same-list shifts, nesting and impossible moves
+ok 30 - moveBlock handles same-list shifts, nesting and impossible moves
+  ---
+  duration_ms: 0.373162
+  ...
+# Subtest: if branches can be added and removed
+ok 31 - if branches can be added and removed
+  ---
+  duration_ms: 0.303395
+  ...
+# Subtest: functions: rename updates calls, names are checked, fresh names are unique
+ok 32 - functions: rename updates calls, names are checked, fresh names are unique
+  ---
+  duration_ms: 0.358157
+  ...
+# Subtest: palette follows the level tools
+ok 33 - palette follows the level tools
+  ---
+  duration_ms: 0.51655
+  ...
+# Subtest: getAt walks paths; invalid code throws the parser error
+ok 34 - getAt walks paths; invalid code throws the parser error
+  ---
+  duration_ms: 0.329383
+  ...
+# Subtest: every solution switches to blocks unchanged and still wins when run from the block text
+ok 35 - every solution switches to blocks unchanged and still wins when run from the block text
+  ---
+  duration_ms: 163.764621
+  ...
+# Subtest: every played solution can be built from the level's own tile tray
+ok 36 - every played solution can be built from the level's own tile tray
+  ---
+  duration_ms: 42.619068
+  ...
+# Subtest: a locked command shows up as a missing tile
+ok 37 - a locked command shows up as a missing tile
+  ---
+  duration_ms: 0.823757
+  ...
+# Subtest: building a program tile by tile from an empty tray gives the same text as typing it
+ok 38 - building a program tile by tile from an empty tray gives the same text as typing it
+  ---
+  duration_ms: 2.947248
+  ...
+# Subtest: messy text is tidied on the way in without moving any line
+ok 39 - messy text is tidied on the way in without moving any line
+  ---
+  duration_ms: 0.367121
+  ...
+# Subtest: text that does not parse stays in text mode with a positioned error
+ok 40 - text that does not parse stays in text mode with a positioned error
+  ---
+  duration_ms: 1.504743
+  ...
+# Subtest: blockMark follows the session: running line, breakpoint, error, nothing while editing
+ok 41 - blockMark follows the session: running line, breakpoint, error, nothing while editing
+  ---
+  duration_ms: 2.305982
+  ...
+# Subtest: every world has a name, an intro blurb and an outro
+ok 42 - every world has a name, an intro blurb and an outro
+  ---
+  duration_ms: 1.672977
+  ...
+# Subtest: every level has a brief and a hint that are not the same text
+ok 43 - every level has a brief and a hint that are not the same text
+  ---
+  duration_ms: 0.884565
+  ...
+# Subtest: level names are unique
+ok 44 - level names are unique
+  ---
+  duration_ms: 0.238542
+  ...
+# Subtest: story beats: intro on the first level of a world, outro on the last
+ok 45 - story beats: intro on the first level of a world, outro on the last
+  ---
+  duration_ms: 1.118819
+  ...
+# Subtest: hint tiers: text for all, route only for solo levels
+ok 46 - hint tiers: text for all, route only for solo levels
+  ---
+  duration_ms: 2.882645
+  ...
+# Subtest: route hint on every floor of every solo level wins (or reaches a target)
+ok 47 - route hint on every floor of every solo level wins (or reaches a target)
+  ---
+  duration_ms: 967.046352
+  ...
+# Subtest: traceActions stops at the first failed action
+ok 48 - traceActions stops at the first failed action
+  ---
+  duration_ms: 0.391567
+  ...
+# Subtest: crew level format: valid fixture, helpers, goal text
+ok 49 - crew level format: valid fixture, helpers, goal text
+  ---
+  duration_ms: 10.837655
+  ...
+# Subtest: crew level validation reports each problem
+ok 50 - crew level validation reports each problem
+  ---
+  duration_ms: 6.987272
+  ...
+# Subtest: crew levels normalise and round-trip through JSON
+ok 51 - crew levels normalise and round-trip through JSON
+  ---
+  duration_ms: 10.537082
+  ...
+# Subtest: per-robot tools: each robot is held to its own list
+ok 52 - per-robot tools: each robot is held to its own list
+  ---
+  duration_ms: 1.543066
+  ...
+# Subtest: a robot that sends and then waits in the same round is not a deadlock
+ok 53 - a robot that sends and then waits in the same round is not a deadlock
+  ---
+  duration_ms: 6.187223
+  ...
+# Subtest: PlaySession: one program per robot, tabs, crew view and win
+ok 54 - PlaySession: one program per robot, tabs, crew view and win
+  ---
+  duration_ms: 3.728732
+  ...
+# Subtest: PlaySession: breakpoints follow the selected robot
+ok 55 - PlaySession: breakpoints follow the selected robot
+  ---
+  duration_ms: 1.757321
+  ...
+# Subtest: PlaySession: errors jump to the failing robot; deadlock gets its own banner
+ok 56 - PlaySession: errors jump to the failing robot; deadlock gets its own banner
+  ---
+  duration_ms: 1.499404
+  ...
+# Subtest: PlaySession: crew test floors must all win
+ok 57 - PlaySession: crew test floors must all win
+  ---
+  duration_ms: 2.431188
+  ...
+# Subtest: Animator follows its own robot in a crew
+ok 58 - Animator follows its own robot in a crew
+  ---
+  duration_ms: 0.90331
+  ...
+# Subtest: maps with several starts: numbered in reading order, single-robot maps still reject them
+ok 59 - maps with several starts: numbered in reading order, single-robot maps still reject them
+  ---
+  duration_ms: 3.502328
+  ...
+# Subtest: two robots each walk to a pad; win needs every robot on a pad
+ok 60 - two robots each walk to a pad; win needs every robot on a pad
+  ---
+  duration_ms: 4.63622
+  ...
+# Subtest: program count must match the robots on the map
+ok 61 - program count must match the robots on the map
+  ---
+  duration_ms: 0.257559
+  ...
+# Subtest: moving into another robot is a crash that names both robots
+ok 62 - moving into another robot is a crash that names both robots
+  ---
+  duration_ms: 0.980072
+  ...
+# Subtest: head-on swap is impossible: robots cannot pass through each other
+ok 63 - head-on swap is impossible: robots cannot pass through each other
+  ---
+  duration_ms: 0.44292
+  ...
+# Subtest: factory ticks once per round, after every robot has acted
+ok 64 - factory ticks once per round, after every robot has acted
+  ---
+  duration_ms: 0.893858
+  ...
+# Subtest: belt carries one robot but not into another robot
+ok 65 - belt carries one robot but not into another robot
+  ---
+  duration_ms: 0.845654
+  ...
+# Subtest: a robot holding a plate keeps a door open for its partner
+ok 66 - a robot holding a plate keeps a door open for its partner
+  ---
+  duration_ms: 0.983099
+  ...
+# Subtest: crew loops are detected across all programs; finished programs stand still
+ok 67 - crew loops are detected across all programs; finished programs stand still
+  ---
+  duration_ms: 1.526515
+  ...
+# Subtest: crew battery limit counts rounds
+ok 68 - crew battery limit counts rounds
+  ---
+  duration_ms: 2.088092
+  ...
+# Subtest: compile errors report which robot
+ok 69 - compile errors report which robot
+  ---
+  duration_ms: 0.841088
+  ...
+# Subtest: one-robot levels behave exactly as before
+ok 70 - one-robot levels behave exactly as before
+  ---
+  duration_ms: 0.578948
+  ...
+# Subtest: fresh draft cannot be shared; needs a solution, then a winning test-play
+ok 71 - fresh draft cannot be shared; needs a solution, then a winning test-play
+  ---
+  duration_ms: 9.509495
+  ...
+# Subtest: any edit after solving re-locks sharing; undo restores the solved snapshot
+ok 72 - any edit after solving re-locks sharing; undo restores the solved snapshot
+  ---
+  duration_ms: 1.575975
+  ...
+# Subtest: test-play checks every floor and reports the failing one
+ok 73 - test-play checks every floor and reports the failing one
+  ---
+  duration_ms: 2.365084
+  ...
+# Subtest: invalid drafts are refused before running
+ok 74 - invalid drafts are refused before running
+  ---
+  duration_ms: 0.423696
+  ...
+# Subtest: every shipped level passes test-play in the editor (crews included)
+ok 75 - every shipped level passes test-play in the editor (crews included)
+  ---
+  duration_ms: 106.165265
+  ...
+# Subtest: library: save, list newest first, reload, reopen with solved flag, remove
+ok 76 - library: save, list newest first, reload, reopen with solved flag, remove
+  ---
+  duration_ms: 2.386475
+  ...
+# Subtest: library survives junk, wrong version, quota errors and a full shelf
+ok 77 - library survives junk, wrong version, quota errors and a full shelf
+  ---
+  duration_ms: 1.907783
+  ...
+# Subtest: action line trace follows repeat, calls and while
+ok 78 - action line trace follows repeat, calls and while
+  ---
+  duration_ms: 5.278428
+  ...
+# Subtest: breakableLines lists lines with instructions only
+ok 79 - breakableLines lists lines with instructions only
+  ---
+  duration_ms: 0.52932
+  ...
+# Subtest: breakpoints pause before the line, once per arrival
+ok 80 - breakpoints pause before the line, once per arrival
+  ---
+  duration_ms: 1.198093
+  ...
+# Subtest: call stack and loop counters are visible at a breakpoint
+ok 81 - call stack and loop counters are visible at a breakpoint
+  ---
+  duration_ms: 0.518199
+  ...
+# Subtest: session: Run pauses at a breakpoint, Resume continues, Step moves one action
+ok 82 - session: Run pauses at a breakpoint, Resume continues, Step moves one action
+  ---
+  duration_ms: 2.950075
+  ...
+# Subtest: session: breakpoints survive reset and edits; toggling off runs straight through
+ok 83 - session: breakpoints survive reset and edits; toggling off runs straight through
+  ---
+  duration_ms: 1.074614
+  ...
+# Subtest: session: Step from the start passes a breakpoint on the first line
+ok 84 - session: Step from the start passes a breakpoint on the first line
+  ---
+  duration_ms: 0.631358
+  ...
+# Subtest: VM action events carry the call depth they ran at
+ok 85 - VM action events carry the call depth they ran at
+  ---
+  duration_ms: 2.199442
+  ...
+# Subtest: VM stopWhen pauses before the first line where it holds
+ok 86 - VM stopWhen pauses before the first line where it holds
+  ---
+  duration_ms: 0.406562
+  ...
+# Subtest: session: Step over runs a whole call and pauses back at the same level
+ok 87 - session: Step over runs a whole call and pauses back at the same level
+  ---
+  duration_ms: 0.902357
+  ...
+# Subtest: session: Step over still stops at a breakpoint inside the call
+ok 88 - session: Step over still stops at a breakpoint inside the call
+  ---
+  duration_ms: 0.382599
+  ...
+# Subtest: session: Step out finishes the current function
+ok 89 - session: Step out finishes the current function
+  ---
+  duration_ms: 0.614518
+  ...
+# Subtest: inspector lists active repeat blocks with their line and pass
+ok 90 - inspector lists active repeat blocks with their line and pass
+  ---
+  duration_ms: 0.552746
+  ...
+# Subtest: scripted demo runs and passes all checks
+ok 91 - scripted demo runs and passes all checks
+  ---
+  duration_ms: 4939.532061
+  ...
+# Subtest: docs: links, anchors, paths valid and every Cog word documented
+ok 92 - docs: links, anchors, paths valid and every Cog word documented
+  ---
+  duration_ms: 13.032467
+  ...
+# Subtest: heading slugs match GitHub style
+ok 93 - heading slugs match GitHub style
+  ---
+  duration_ms: 0.493759
+  ...
+# Subtest: in-game help covers the whole language
+ok 94 - in-game help covers the whole language
+  ---
+  duration_ms: 0.414576
+  ...
+# Subtest: help HTML is escaped and only uses safe tags
+ok 95 - help HTML is escaped and only uses safe tags
+  ---
+  duration_ms: 0.847165
+  ...
+# Subtest: line offsets
+ok 96 - line offsets
+  ---
+  duration_ms: 1.524625
+  ...
+# Subtest: errorRange selects the column span or the whole line
+ok 97 - errorRange selects the column span or the whole line
+  ---
+  duration_ms: 1.181591
+  ...
+# Subtest: gutter marks active and error lines (error wins)
+ok 98 - gutter marks active and error lines (error wins)
+  ---
+  duration_ms: 0.248246
+  ...
+# Subtest: gutter rows flag breakpoints independently of marks
+ok 99 - gutter rows flag breakpoints independently of marks
+  ---
+  duration_ms: 0.272984
+  ...
+# Subtest: Tab / Shift+Tab indent and unindent
+ok 100 - Tab / Shift+Tab indent and unindent
+  ---
+  duration_ms: 0.572924
+  ...
+# Subtest: Enter keeps indent and indents after block openers
+ok 101 - Enter keeps indent and indents after block openers
+  ---
+  duration_ms: 0.389834
+  ...
+# Subtest: error messages match snapshots
+ok 102 - error messages match snapshots
+  ---
+  duration_ms: 38.002556
+  ...
+# Subtest: every syntax case really is an error with a position
+ok 103 - every syntax case really is an error with a position
+  ---
+  duration_ms: 7.413834
+  ...
+# Subtest: suggestions: transpositions, short words and no wild guesses
+ok 104 - suggestions: transpositions, short words and no wild guesses
+  ---
+  duration_ms: 0.27315
+  ...
+# Subtest: formatError draws a caret under the problem
+ok 105 - formatError draws a caret under the problem
+  ---
+  duration_ms: 0.32898
+  ...
+# Subtest: recursion that stops on a sensor works (a loop written as recursion)
+ok 106 - recursion that stops on a sensor works (a loop written as recursion)
+  ---
+  duration_ms: 5.657283
+  ...
+# Subtest: recursion deeper than the limit stops with a recursion error, pointing at the call
+ok 107 - recursion deeper than the limit stops with a recursion error, pointing at the call
+  ---
+  duration_ms: 2.373411
+  ...
+# Subtest: recursion hint names every function in the cycle
+ok 108 - recursion hint names every function in the cycle
+  ---
+  duration_ms: 0.363553
+  ...
+# Subtest: VM counts calls per function and reports defs for the function panel
+ok 109 - VM counts calls per function and reports defs for the function panel
+  ---
+  duration_ms: 1.895612
+  ...
+# Subtest: lint: unused, self-only and dead-chain functions
+ok 110 - lint: unused, self-only and dead-chain functions
+  ---
+  duration_ms: 2.647699
+  ...
+# Subtest: lint: empty blocks and repeat 1
+ok 111 - lint: empty blocks and repeat 1
+  ---
+  duration_ms: 0.970003
+  ...
+# Subtest: analyze: parse error, warnings and defs without running
+ok 112 - analyze: parse error, warnings and defs without running
+  ---
+  duration_ms: 1.276976
+  ...
+# Subtest: session view: functions before and during a run, warnings only while editing
+ok 113 - session view: functions before and during a run, warnings only while editing
+  ---
+  duration_ms: 1.877153
+  ...
+# Subtest: scoreRun: stars for winning and for meeting each par
+ok 114 - scoreRun: stars for winning and for meeting each par
+  ---
+  duration_ms: 0.446332
+  ...
+# Subtest: win banner carries stars and the par line
+ok 115 - win banner carries stars and the par line
+  ---
+  duration_ms: 1.699116
+  ...
+# Subtest: level format: par is validated
+ok 116 - level format: par is validated
+  ---
+  duration_ms: 3.146231
+  ...
+# Subtest: parser: random token soup only ever throws CogError
+ok 117 - parser: random token soup only ever throws CogError
+  ---
+  duration_ms: 118.504647
+  ...
+# Subtest: runner: mutated solutions always finish with a known result on solo levels
+ok 118 - runner: mutated solutions always finish with a known result on solo levels
+  ---
+  duration_ms: 301.777998
+  ...
+# Subtest: crew runner: mutated crew programs always finish
+ok 119 - crew runner: mutated crew programs always finish
+  ---
+  duration_ms: 56.707571
+  ...
+# Subtest: share codes: flipped, cut and spliced codes only throw ShareCodeError
+ok 120 - share codes: flipped, cut and spliced codes only throw ShareCodeError
+  ---
+  duration_ms: 77.709347
+  ...
+# Subtest: share codes: valid checksum over junk payload is rejected cleanly
+ok 121 - share codes: valid checksum over junk payload is rejected cleanly
+  ---
+  duration_ms: 26.155778
+  ...
+# Subtest: storage: blocked or full storage never throws, and recovers when space frees
+ok 122 - storage: blocked or full storage never throws, and recovers when space frees
+  ---
+  duration_ms: 2.595402
+  ...
+# Subtest: balance: no solo solution has a removable line that keeps every floor winning at par steps
+ok 123 - balance: no solo solution has a removable line that keeps every floor winning at par steps
+  ---
+  duration_ms: 559.643886
+  ...
+# Subtest: burst is seeded and scales with medals
+ok 124 - burst is seeded and scales with medals
+  ---
+  duration_ms: 4.070276
+  ...
+# Subtest: step applies gravity and removes dead particles
+ok 125 - step applies gravity and removes dead particles
+  ---
+  duration_ms: 14.146907
+  ...
+# Subtest: particles below the canvas are dropped; alpha fades
+ok 126 - particles below the canvas are dropped; alpha fades
+  ---
+  duration_ms: 0.311886
+  ...
+# Subtest: rng stays in [0,1)
+ok 127 - rng stays in [0,1)
+  ---
+  duration_ms: 0.428203
+  ...
+# Subtest: every palette tile is a valid map char and ids are unique
+ok 128 - every palette tile is a valid map char and ids are unique
+  ---
+  duration_ms: 2.879266
+  ...
+# Subtest: tool actions: paint, no-op on same tile, robot place and turn, out of range
+ok 129 - tool actions: paint, no-op on same tile, robot place and turn, out of range
+  ---
+  duration_ms: 3.139307
+  ...
+# Subtest: cellAt maps canvas pixels to grid cells using the renderer layout
+ok 130 - cellAt maps canvas pixels to grid cells using the renderer layout
+  ---
+  duration_ms: 0.465351
+  ...
+# Subtest: win form: count only kept for deliver
+ok 131 - win form: count only kept for deliver
+  ---
+  duration_ms: 0.342947
+  ...
+# Subtest: editor flow through tools: build a deliver level, test-play gates sharing, library round trip
+ok 132 - editor flow through tools: build a deliver level, test-play gates sharing, library round trip
+  ---
+  duration_ms: 14.109902
+  ...
+# Subtest: blank level is valid apart from the solution and solves after one edit
+ok 133 - blank level is valid apart from the solution and solves after one edit
+  ---
+  duration_ms: 8.557588
+  ...
+# Subtest: paint changes one cell, ignores bad input and no-ops
+ok 134 - paint changes one cell, ignores bad input and no-ops
+  ---
+  duration_ms: 0.862966
+  ...
+# Subtest: robots: place, turn, crew fields follow starts, max crew
+ok 135 - robots: place, turn, crew fields follow starts, max crew
+  ---
+  duration_ms: 1.695874
+  ...
+# Subtest: removing the last robot keeps fields and reports the problem
+ok 136 - removing the last robot keeps fields and reports the problem
+  ---
+  duration_ms: 2.064662
+  ...
+# Subtest: resize grows with floor, crops robots, applies to floors, limits
+ok 137 - resize grows with floor, crops robots, applies to floors, limits
+  ---
+  duration_ms: 0.819741
+  ...
+# Subtest: test floors: add copies, edits stay on the selected floor, remove
+ok 138 - test floors: add copies, edits stay on the selected floor, remove
+  ---
+  duration_ms: 0.926745
+  ...
+# Subtest: rules, numbers, meta, par, tools
+ok 139 - rules, numbers, meta, par, tools
+  ---
+  duration_ms: 1.065141
+  ...
+# Subtest: undo/redo restore level, floor and solved; edits clear redo and solved
+ok 140 - undo/redo restore level, floor and solved; edits clear redo and solved
+  ---
+  duration_ms: 2.642435
+  ...
+# Subtest: every shipped level opens in the editor unchanged and survives a no-op edit round trip
+ok 141 - every shipped level opens in the editor unchanged and survives a no-op edit round trip
+  ---
+  duration_ms: 95.189096
+  ...
+# Subtest: every shipped level is valid format v1 and its solution wins
+ok 142 - every shipped level is valid format v1 and its solution wins
+  ---
+  duration_ms: 150.922447
+  ...
+# Subtest: validateLevel reports each kind of problem
+ok 143 - validateLevel reports each kind of problem
+  ---
+  duration_ms: 10.724683
+  ...
+# Subtest: normalizeLevel fills defaults; JSON round-trips
+ok 144 - normalizeLevel fills defaults; JSON round-trips
+  ---
+  duration_ms: 81.448646
+  ...
+# Subtest: win rule: reach ends the run on the pad, combined rules need all at once
+ok 145 - win rule: reach ends the run on the pad, combined rules need all at once
+  ---
+  duration_ms: 4.008828
+  ...
+# Subtest: win rule: collect with a multi-part hopper
+ok 146 - win rule: collect with a multi-part hopper
+  ---
+  duration_ms: 0.516933
+  ...
+# Subtest: win rule: deliver all or a count; parts dropped on floor are not delivered
+ok 147 - win rule: deliver all or a count; parts dropped on floor are not delivered
+  ---
+  duration_ms: 0.409627
+  ...
+# Subtest: known wrong programs fail for the right reason on sample levels
+ok 148 - known wrong programs fail for the right reason on sample levels
+  ---
+  duration_ms: 1.875581
+  ...
+# Subtest: tools: locked commands, sensors and blocks give positioned errors
+ok 149 - tools: locked commands, sensors and blocks give positioned errors
+  ---
+  duration_ms: 1.917608
+  ...
+# Subtest: runLevel reports size, stats and per-level battery
+ok 150 - runLevel reports size, stats and per-level battery
+  ---
+  duration_ms: 11.473622
+  ...
+# Subtest: describeGoal phrases each rule
+ok 151 - describeGoal phrases each rule
+  ---
+  duration_ms: 0.415691
+  ...
+# Subtest: level ids are unique and every playable level has a place in a world
+ok 152 - level ids are unique and every playable level has a place in a world
+  ---
+  duration_ms: 5.04161
+  ...
+# Subtest: World 1 "Boot Sequence": 8 valid levels whose solutions win
+ok 153 - World 1 "Boot Sequence": 8 valid levels whose solutions win
+  ---
+  duration_ms: 27.137965
+  ...
+# Subtest: World 1 unlocks tools in order and never uses sensors
+ok 154 - World 1 unlocks tools in order and never uses sensors
+  ---
+  duration_ms: 2.405437
+  ...
+# Subtest: World 1 teaches its ideas: repeat on 4 and 6, nested repeat on 8
+ok 155 - World 1 teaches its ideas: repeat on 4 and 6, nested repeat on 8
+  ---
+  duration_ms: 395.712383
+  ...
+# Subtest: World 1 "Low Battery": battery equals the fewest possible steps, wasting any fails
+ok 156 - World 1 "Low Battery": battery equals the fewest possible steps, wasting any fails
+  ---
+  duration_ms: 3.384932
+  ...
+# Subtest: solver: every playable level is solvable, never in more steps than the known solution
+ok 157 - solver: every playable level is solvable, never in more steps than the known solution
+  ---
+  duration_ms: 502.159936
+  ...
+# Subtest: solver basics
+ok 158 - solver basics
+  ---
+  duration_ms: 0.571931
+  ...
+# Subtest: World 1 par: steps = solver optimum, size = the solution, warning-free solutions
+ok 159 - World 1 par: steps = solver optimum, size = the solution, warning-free solutions
+  ---
+  duration_ms: 246.394429
+  ...
+# Subtest: map legend: belts, plates, doors
+ok 160 - map legend: belts, plates, doors
+  ---
+  duration_ms: 7.052891
+  ...
+# Subtest: a belt carries Pip one tile after each action, waits included
+ok 161 - a belt carries Pip one tile after each action, waits included
+  ---
+  duration_ms: 4.211807
+  ...
+# Subtest: a belt into a wall holds Pip in place without a bump
+ok 162 - a belt into a wall holds Pip in place without a bump
+  ---
+  duration_ms: 0.399259
+  ...
+# Subtest: parts ride belts as a queue and drop into bins at the end
+ok 163 - parts ride belts as a queue and drop into bins at the end
+  ---
+  duration_ms: 0.601556
+  ...
+# Subtest: a part blocked by a parked part waits its turn
+ok 164 - a part blocked by a parked part waits its turn
+  ---
+  duration_ms: 0.384213
+  ...
+# Subtest: doors open while a plate holds Pip or a part, and jam when occupied
+ok 165 - doors open while a plate holds Pip or a part, and jam when occupied
+  ---
+  duration_ms: 3.630547
+  ...
+# Subtest: a part left on the plate holds the door; standing in a doorway jams it
+ok 166 - a part left on the plate holds the door; standing in a doorway jams it
+  ---
+  duration_ms: 0.54217
+  ...
+# Subtest: doors start shut; a part resting on a plate opens them
+ok 167 - doors start shut; a part resting on a plate opens them
+  ---
+  duration_ms: 0.291655
+  ...
+# Subtest: tick order: belt moves first, then doors see the new positions
+ok 168 - tick order: belt moves first, then doors see the new positions
+  ---
+  duration_ms: 1.670378
+  ...
+# Subtest: state key covers doors; cycle detection still separates states
+ok 169 - state key covers doors; cycle detection still separates states
+  ---
+  duration_ms: 0.616296
+  ...
+# Subtest: test rig level: valid, solution wins, solver finds a route using belts and doors
+ok 170 - test rig level: valid, solution wins, solver finds a route using belts and doors
+  ---
+  duration_ms: 164.3804
+  ...
+# Subtest: wait on a belt is how a program lets the factory work
+ok 171 - wait on a belt is how a program lets the factory work
+  ---
+  duration_ms: 0.419904
+  ...
+# Subtest: belt and door events have sounds
+ok 172 - belt and door events have sounds
+  ---
+  duration_ms: 0.23126
+  ...
+# Subtest: medal thresholds: gold <= par, silver <= 1.5x par, else bronze
+ok 173 - medal thresholds: gold <= par, silver <= 1.5x par, else bronze
+  ---
+  duration_ms: 1.401869
+  ...
+# Subtest: scoreRun gives a medal per metric
+ok 174 - scoreRun gives a medal per metric
+  ---
+  duration_ms: 0.24194
+  ...
+# Subtest: best values are kept per metric across runs
+ok 175 - best values are kept per metric across runs
+  ---
+  duration_ms: 1.56443
+  ...
+# Subtest: old star-only records migrate: par flag = gold, plain win = bronze
+ok 176 - old star-only records migrate: par flag = gold, plain win = bronze
+  ---
+  duration_ms: 0.61234
+  ...
+# Subtest: SaveStore saves best values and reloads medals
+ok 177 - SaveStore saves best values and reloads medals
+  ---
+  duration_ms: 0.766697
+  ...
+# Subtest: map model carries medals for every built level
+ok 178 - map model carries medals for every built level
+  ---
+  duration_ms: 0.862305
+  ...
+# Subtest: parses simple actions with comments and blank lines
+ok 179 - parses simple actions with comments and blank lines
+  ---
+  duration_ms: 3.350222
+  ...
+# Subtest: parses nested repeat / while / if-elif-else
+ok 180 - parses nested repeat / while / if-elif-else
+  ---
+  duration_ms: 1.104695
+  ...
+# Subtest: functions can be called before they are defined
+ok 181 - functions can be called before they are defined
+  ---
+  duration_ms: 0.270451
+  ...
+# Subtest: reports errors with line numbers
+ok 182 - reports errors with line numbers
+  ---
+  duration_ms: 1.831316
+  ...
+# Subtest: nodes carry line and column of their first token
+ok 183 - nodes carry line and column of their first token
+  ---
+  duration_ms: 0.39299
+  ...
+# Subtest: keywords are case-insensitive and new sensors parse
+ok 184 - keywords are case-insensitive and new sensors parse
+  ---
+  duration_ms: 0.185943
+  ...
+# Subtest: errors carry line, column and length
+ok 185 - errors carry line, column and length
+  ---
+  duration_ms: 0.516094
+  ...
+# Subtest: distance field: BFS distances, walls and shut doors block
+ok 186 - distance field: BFS distances, walls and shut doors block
+  ---
+  duration_ms: 2.452394
+  ...
+# Subtest: A* route is an exact action list and costs turns
+ok 187 - A* route is an exact action list and costs turns
+  ---
+  duration_ms: 4.65784
+  ...
+# Subtest: A* agrees with the full-rules BFS solver on 40 seeded mazes
+ok 188 - A* agrees with the full-rules BFS solver on 40 seeded mazes
+  ---
+  duration_ms: 140.23434
+  ...
+# Subtest: the scan sensor follows a shortest path through any maze
+ok 189 - the scan sensor follows a shortest path through any maze
+  ---
+  duration_ms: 46.470633
+  ...
+# Subtest: scan targets: bin when holding, else parts, else the pad
+ok 190 - scan targets: bin when holding, else parts, else the pad
+  ---
+  duration_ms: 0.704703
+  ...
+# Subtest: scan stays locked until the Maze Wing (first unlocked at w4-6)
+ok 191 - scan stays locked until the Maze Wing (first unlocked at w4-6)
+  ---
+  duration_ms: 0.419372
+  ...
+# Subtest: planner is fast on a big open floor
+ok 192 - planner is fast on a big open floor
+  ---
+  duration_ms: 4.671092
+  ...
+# Subtest: registers: set/add/sub with numbers, negatives and other registers
+ok 193 - registers: set/add/sub with numbers, negatives and other registers
+  ---
+  duration_ms: 5.081502
+  ...
+# Subtest: registers start at 0 and are listed in first-write order
+ok 194 - registers start at 0 and are listed in first-write order
+  ---
+  duration_ms: 1.298926
+  ...
+# Subtest: comparisons: every operator, both operand kinds, mixed with sensors
+ok 195 - comparisons: every operator, both operand kinds, mixed with sensors
+  ---
+  duration_ms: 8.56974
+  ...
+# Subtest: a counting loop: the classic "do it exactly N times with while"
+ok 196 - a counting loop: the classic "do it exactly N times with while"
+  ---
+  duration_ms: 0.443887
+  ...
+# Subtest: overflow is a positioned runtime error
+ok 197 - overflow is a positioned runtime error
+  ---
+  duration_ms: 0.525346
+  ...
+# Subtest: stateKey includes registers, so counting is not mistaken for a loop
+ok 198 - stateKey includes registers, so counting is not mistaken for a loop
+  ---
+  duration_ms: 9.197764
+  ...
+# Subtest: state machine: a two-state patrol that flips mode on every wall
+ok 199 - state machine: a two-state patrol that flips mode on every wall
+  ---
+  duration_ms: 2.364966
+  ...
+# Subtest: inspect() and the session view expose registers for the debugger
+ok 200 - inspect() and the session view expose registers for the debugger
+  ---
+  duration_ms: 5.828003
+  ...
+# Subtest: parser: register limit, function-name clash, reserved words
+ok 201 - parser: register limit, function-name clash, reserved words
+  ---
+  duration_ms: 4.367094
+  ...
+# Subtest: lint: a register that is written but never read
+ok 202 - lint: a register that is written but never read
+  ---
+  duration_ms: 0.55538
+  ...
+# Subtest: tools: memory is a lockable block; locked levels reject set and comparisons
+ok 203 - tools: memory is a lockable block; locked levels reject set and comparisons
+  ---
+  duration_ms: 1.080435
+  ...
+# Subtest: blocks: lossless round trip and palette tiles for memory
+ok 204 - blocks: lossless round trip and palette tiles for memory
+  ---
+  duration_ms: 5.627388
+  ...
+# Subtest: draw() renders every level, every facing, holding and bump, without throwing
+ok 205 - draw() renders every level, every facing, holding and bump, without throwing
+  ---
+  duration_ms: 57.747697
+  ...
+# Subtest: draw() works on a finished run and with default pose
+ok 206 - draw() works on a finished run and with default pose
+  ---
+  duration_ms: 4.088251
+  ...
+# Subtest: cycle detection catches programs that repeat forever
+ok 207 - cycle detection catches programs that repeat forever
+  ---
+  duration_ms: 10.510438
+  ...
+# Subtest: long but finite programs are not mistaken for loops
+ok 208 - long but finite programs are not mistaken for loops
+  ---
+  duration_ms: 3.899241
+  ...
+# Subtest: timeout when step budget runs out without a provable cycle
+ok 209 - timeout when step budget runs out without a provable cycle
+  ---
+  duration_ms: 0.795344
+  ...
+# Subtest: Runner exposes tick-by-tick progress and never throws on bad code
+ok 210 - Runner exposes tick-by-tick progress and never throws on bad code
+  ---
+  duration_ms: 2.119835
+  ...
+# Subtest: fresh storage: empty v1 save, nothing written until something changes
+ok 211 - fresh storage: empty v1 save, nothing written until something changes
+  ---
+  duration_ms: 3.173882
+  ...
+# Subtest: records survive a reload and par stars add up across runs
+ok 212 - records survive a reload and par stars add up across runs
+  ---
+  duration_ms: 0.915685
+  ...
+# Subtest: old loose keys are imported once and left in place
+ok 213 - old loose keys are imported once and left in place
+  ---
+  duration_ms: 0.79852
+  ...
+# Subtest: corrupt save is backed up and replaced; malformed parts are dropped
+ok 214 - corrupt save is backed up and replaced; malformed parts are dropped
+  ---
+  duration_ms: 2.64321
+  ...
+# Subtest: a save from a newer version is used but never overwritten
+ok 215 - a save from a newer version is used but never overwritten
+  ---
+  duration_ms: 0.327987
+  ...
+# Subtest: full or blocked storage: errors are reported, not thrown, and play goes on
+ok 216 - full or blocked storage: errors are reported, not thrown, and play goes on
+  ---
+  duration_ms: 0.472967
+  ...
+# Subtest: reset forgets progress but keeps settings
+ok 217 - reset forgets progress but keeps settings
+  ---
+  duration_ms: 0.225574
+  ...
+# Subtest: unlocking: up to two unsolved levels are open at once
+ok 218 - unlocking: up to two unsolved levels are open at once
+  ---
+  duration_ms: 116.455676
+  ...
+# Subtest: map model: worlds, labels, star totals, upcoming worlds, continue
+ok 219 - map model: worlds, labels, star totals, upcoming worlds, continue
+  ---
+  duration_ms: 8.196229
+  ...
+# Subtest: run ticks at the chosen speed and ends in a win
+ok 220 - run ticks at the chosen speed and ends in a win
+  ---
+  duration_ms: 8.404329
+  ...
+# Subtest: pause, step, resume, stop and reset
+ok 221 - pause, step, resume, stop and reset
+  ---
+  duration_ms: 1.485961
+  ...
+# Subtest: editing the program throws away the run
+ok 222 - editing the program throws away the run
+  ---
+  duration_ms: 0.559565
+  ...
+# Subtest: compile errors end the run at once with an error banner
+ok 223 - compile errors end the run at once with an error banner
+  ---
+  duration_ms: 1.243525
+  ...
+# Subtest: runtime outcomes: bump, fail, loop, timeout
+ok 224 - runtime outcomes: bump, fail, loop, timeout
+  ---
+  duration_ms: 2.507842
+  ...
+# Subtest: instant speed is capped per update so a frame cannot freeze
+ok 225 - instant speed is capped per update so a frame cannot freeze
+  ---
+  duration_ms: 3.041086
+  ...
+# Subtest: speeds are ordered slowest to fastest and every level runs in a session
+ok 226 - speeds are ordered slowest to fastest and every level runs in a session
+  ---
+  duration_ms: 85.750351
+  ...
+# Subtest: all 40 levels round-trip and still win from the decoded copy
+ok 227 - all 40 levels round-trip and still win from the decoded copy
+  ---
+  duration_ms: 296.159325
+  ...
+# Subtest: non-ASCII names survive; codes from URLs and with whitespace are accepted
+ok 228 - non-ASCII names survive; codes from URLs and with whitespace are accepted
+  ---
+  duration_ms: 1.392845
+  ...
+# Subtest: corrupt, wrong-version and bad codes are rejected with a kind
+ok 229 - corrupt, wrong-version and bad codes are rejected with a kind
+  ---
+  duration_ms: 1.626346
+  ...
+# Subtest: codes do not carry the sender id
+ok 230 - codes do not carry the sender id
+  ---
+  duration_ms: 0.688356
+  ...
+# Subtest: parser: send/wait NAME are signal statements, plain wait stays an action
+ok 231 - parser: send/wait NAME are signal statements, plain wait stays an action
+  ---
+  duration_ms: 14.195017
+  ...
+# Subtest: hand-off: robot 2 waits until robot 1 sends, then goes
+ok 232 - hand-off: robot 2 waits until robot 1 sends, then goes
+  ---
+  duration_ms: 2.488613
+  ...
+# Subtest: blocked robots stand still: the round event says what they wait for
+ok 233 - blocked robots stand still: the round event says what they wait for
+  ---
+  duration_ms: 0.477133
+  ...
+# Subtest: signals count up: two sends let two waits through, extras stay pending
+ok 234 - signals count up: two sends let two waits through, extras stay pending
+  ---
+  duration_ms: 2.251957
+  ...
+# Subtest: signal sensor is true while any signal is pending (and does not use it up)
+ok 235 - signal sensor is true while any signal is pending (and does not use it up)
+  ---
+  duration_ms: 1.70389
+  ...
+# Subtest: deadlock: everyone waiting is reported with who waits for what
+ok 236 - deadlock: everyone waiting is reported with who waits for what
+  ---
+  duration_ms: 0.696724
+  ...
+# Subtest: deadlock: the only sender has already finished
+ok 237 - deadlock: the only sender has already finished
+  ---
+  duration_ms: 0.927728
+  ...
+# Subtest: waiting while a belt still carries a robot is not a deadlock yet
+ok 238 - waiting while a belt still carries a robot is not a deadlock yet
+  ---
+  duration_ms: 0.706836
+  ...
+# Subtest: sending to yourself in a loop never blocks: it is caught as an idle loop, not a hang
+ok 239 - sending to yourself in a loop never blocks: it is caught as an idle loop, not a hang
+  ---
+  duration_ms: 11.966456
+  ...
+# Subtest: one robot alone: signals are a clear runtime error, not a crash
+ok 240 - one robot alone: signals are a clear runtime error, not a crash
+  ---
+  duration_ms: 4.660609
+  ...
+# Subtest: tools: signals need the signal block, the sensor needs to be listed; Worlds 1-4 lock both
+ok 241 - tools: signals need the signal block, the sensor needs to be listed; Worlds 1-4 lock both
+  ---
+  duration_ms: 1.117845
+  ...
+# Subtest: lintCrew: waits nobody sends and sends nobody waits for
+ok 242 - lintCrew: waits nobody sends and sends nobody waits for
+  ---
+  duration_ms: 0.822538
+  ...
+# Subtest: blocks: signals round-trip and appear in the palette only when unlocked
+ok 243 - blocks: signals round-trip and appear in the palette only when unlocked
+  ---
+  duration_ms: 2.445182
+  ...
+# Subtest: crew solver: two robots reach their pads in the fewest rounds
+ok 244 - crew solver: two robots reach their pads in the fewest rounds
+  ---
+  duration_ms: 34.051043
+  ...
+# Subtest: crew solver: plate-and-door teamwork, idle robots, unsolvable and capped searches
+ok 245 - crew solver: plate-and-door teamwork, idle robots, unsolvable and capped searches
+  ---
+  duration_ms: 46.780622
+  ...
+# Subtest: single solver reports capped searches
+ok 246 - single solver reports capped searches
+  ---
+  duration_ms: 7.386545
+  ...
+# Subtest: verifier: catches unsolvable floors, par below optimum, and accepts solution fallback
+ok 247 - verifier: catches unsolvable floors, par below optimum, and accepts solution fallback
+  ---
+  duration_ms: 5.678624
+  ...
+# Subtest: every shipped level is solvable on every floor (quick caps)
+ok 248 - every shipped level is solvable on every floor (quick caps)
+  ---
+  duration_ms: 9413.102054
+  ...
+# Subtest: repeat runs body exactly N times, nested repeats multiply
+ok 249 - repeat runs body exactly N times, nested repeats multiply
+  ---
+  duration_ms: 6.554516
+  ...
+# Subtest: while loops until the sensor changes
+ok 250 - while loops until the sensor changes
+  ---
+  duration_ms: 1.977525
+  ...
+# Subtest: if / elif / else picks exactly one branch
+ok 251 - if / elif / else picks exactly one branch
+  ---
+  duration_ms: 0.777777
+  ...
+# Subtest: functions and calls inside loops
+ok 252 - functions and calls inside loops
+  ---
+  duration_ms: 0.68675
+  ...
+# Subtest: recursion depth is limited
+ok 253 - recursion depth is limited
+  ---
+  duration_ms: 0.654627
+  ...
+# Subtest: loops that never act are detected
+ok 254 - loops that never act are detected
+  ---
+  duration_ms: 5.09533
+  ...
+# Subtest: step() reports source lines in execution order
+ok 255 - step() reports source lines in execution order
+  ---
+  duration_ms: 0.496413
+  ...
+# Subtest: action failure stops the VM with the line number
+ok 256 - action failure stops the VM with the line number
+  ---
+  duration_ms: 3.603845
+  ...
+# Subtest: step limit stops the VM with code "steps"
+ok 257 - step limit stops the VM with code "steps"
+  ---
+  duration_ms: 0.617693
+  ...
+# Subtest: call depth limit is configurable and the call stack is visible
+ok 258 - call depth limit is configurable and the call stack is visible
+  ---
+  duration_ms: 0.575125
+  ...
+# Subtest: runtime errors point at the failing statement column
+ok 259 - runtime errors point at the failing statement column
+  ---
+  duration_ms: 0.493294
+  ...
+# Subtest: idle-loop error points at a real source line
+ok 260 - idle-loop error points at a real source line
+  ---
+  duration_ms: 7.761863
+  ...
+# Subtest: stateKey changes with counters and calls
+ok 261 - stateKey changes with counters and calls
+  ---
+  duration_ms: 0.628723
+  ...
+# Subtest: parseMap finds robot, items and validates shape
+ok 262 - parseMap finds robot, items and validates shape
+  ---
+  duration_ms: 3.242953
+  ...
+# Subtest: sensors and movement
+ok 263 - sensors and movement
+  ---
+  duration_ms: 1.071806
+  ...
+# Subtest: edges of the map count as walls
+ok 264 - edges of the map count as walls
+  ---
+  duration_ms: 0.169337
+  ...
+# Subtest: grab / drop / deliver
+ok 265 - grab / drop / deliver
+  ---
+  duration_ms: 0.443449
+  ...
+# Subtest: every level has a working solution
+ok 266 - every level has a working solution
+  ---
+  duration_ms: 48.029896
+  ...
+# Subtest: runLevel classifies outcomes
+ok 267 - runLevel classifies outcomes
+  ---
+  duration_ms: 2.089335
+  ...
+# Subtest: floor colour and bin sensors
+ok 268 - floor colour and bin sensors
+  ---
+  duration_ms: 0.338339
+  ...
+# Subtest: colour tiles are walkable floor, stateKey tracks mutable state
+ok 269 - colour tiles are walkable floor, stateKey tracks mutable state
+  ---
+  duration_ms: 0.226443
+  ...
+# Subtest: World 1: every solution wins in the session, earns the size star and offers the next level
+ok 270 - World 1: every solution wins in the session, earns the size star and offers the next level
+  ---
+  duration_ms: 14.158252
+  ...
+# Subtest: World 1: three stars are reachable on every level (best of solution + fastest route)
+ok 271 - World 1: three stars are reachable on every level (best of solution + fastest route)
+  ---
+  duration_ms: 324.965067
+  ...
+# Subtest: World 1 ends by leading into the next world
+ok 272 - World 1 ends by leading into the next world
+  ---
+  duration_ms: 0.464289
+  ...
+# Subtest: World 1: typical first mistakes end with a clear banner, not a silent stop
+ok 273 - World 1: typical first mistakes end with a clear banner, not a silent stop
+  ---
+  duration_ms: 5.832252
+  ...
+# Subtest: World 1 "Low Battery": a route with spare turns runs the battery flat
+ok 274 - World 1 "Low Battery": a route with spare turns runs the battery flat
+  ---
+  duration_ms: 1.416349
+  ...
+# Subtest: World 1 briefs only show commands that are unlocked on that level
+ok 275 - World 1 briefs only show commands that are unlocked on that level
+  ---
+  duration_ms: 0.517724
+  ...
+# Subtest: best record: par stars from different runs add up, a later loss takes nothing away
+ok 276 - best record: par stars from different runs add up, a later loss takes nothing away
+  ---
+  duration_ms: 1.057706
+  ...
+# Subtest: scripts/level-report.mjs prints every level of every world and finds no problems
+ok 277 - scripts/level-report.mjs prints every level of every world and finds no problems
+  ---
+  duration_ms: 525.694681
+  ...
+# Subtest: World 2 "Sensor Calibration": 8 valid levels with par, brief and hint, each tested on 3 floors
+ok 278 - World 2 "Sensor Calibration": 8 valid levels with par, brief and hint, each tested on 3 floors
+  ---
+  duration_ms: 16.674568
+  ...
+# Subtest: World 2 solutions win on every test floor; par = the solution, never below the one-floor optimum
+ok 279 - World 2 solutions win on every test floor; par = the solution, never below the one-floor optimum
+  ---
+  duration_ms: 380.880678
+  ...
+# Subtest: World 2 needs sensors: the best hard-coded route for any one floor fails another floor
+ok 280 - World 2 needs sensors: the best hard-coded route for any one floor fails another floor
+  ---
+  duration_ms: 206.598317
+  ...
+# Subtest: World 2 unlocks tools in order after World 1, and uses what it unlocks
+ok 281 - World 2 unlocks tools in order after World 1, and uses what it unlocks
+  ---
+  duration_ms: 1.699929
+  ...
+# Subtest: World 2 solutions also win on seeded random floors
+ok 282 - World 2 solutions also win on seeded random floors
+  ---
+  duration_ms: 64.791259
+  ...
+# Subtest: World 2 follows World 1 in the level list
+ok 283 - World 2 follows World 1 in the level list
+  ---
+  duration_ms: 0.240306
+  ...
+# Subtest: session: a win on the watched floor needs every test floor; a fixed route fails "calibration"
+ok 284 - session: a win on the watched floor needs every test floor; a fixed route fails "calibration"
+  ---
+  duration_ms: 2.876676
+  ...
+# Subtest: session: watching another floor plays that map, and stars are still scored on floor 1
+ok 285 - session: watching another floor plays that map, and stars are still scored on floor 1
+  ---
+  duration_ms: 2.257143
+  ...
+# Subtest: level format: floors are validated like maps and kept by normalizeLevel
+ok 286 - level format: floors are validated like maps and kept by normalizeLevel
+  ---
+  duration_ms: 0.987622
+  ...
+# Subtest: World 3 "Assembly Line": 8 valid levels with par, brief and hint; lint-clean solutions
+ok 287 - World 3 "Assembly Line": 8 valid levels with par, brief and hint; lint-clean solutions
+  ---
+  duration_ms: 27.358104
+  ...
+# Subtest: World 3 solutions win on every floor; par = the solution on floor 1, never below the optimum
+ok 288 - World 3 solutions win on every floor; par = the solution on floor 1, never below the optimum
+  ---
+  duration_ms: 137.73789
+  ...
+# Subtest: World 3 floors defeat fixed routes
+ok 289 - World 3 floors defeat fixed routes
+  ---
+  duration_ms: 47.078295
+  ...
+# Subtest: World 3 unlocks def first, then memory; memory levels really use registers
+ok 290 - World 3 unlocks def first, then memory; memory levels really use registers
+  ---
+  duration_ms: 1.25551
+  ...
+# Subtest: counting levels hide the bin sensor, and the state-machine levels hide wall sensors
+ok 291 - counting levels hide the bin sensor, and the state-machine levels hide wall sensors
+  ---
+  duration_ms: 0.364218
+  ...
+# Subtest: w3-4: a program without memory that always turns right fails
+ok 292 - w3-4: a program without memory that always turns right fails
+  ---
+  duration_ms: 0.363479
+  ...
+# Subtest: World 3 solutions also win on seeded random floors
+ok 293 - World 3 solutions also win on seeded random floors
+  ---
+  duration_ms: 77.334723
+  ...
+# Subtest: World 3 follows World 2 in the level list
+ok 294 - World 3 follows World 2 in the level list
+  ---
+  duration_ms: 0.252633
+  ...
+# Subtest: map: World 3 is a built world, and an upcoming entry with a built id is not shown twice
+ok 295 - map: World 3 is a built world, and an upcoming entry with a built id is not shown twice
+  ---
+  duration_ms: 19.488557
+  ...
+# Subtest: World 4 "Maze Wing": 8 valid levels with par, brief and hint; lint-clean solutions within their tools
+ok 296 - World 4 "Maze Wing": 8 valid levels with par, brief and hint; lint-clean solutions within their tools
+  ---
+  duration_ms: 24.591248
+  ...
+# Subtest: World 4 solutions win on every floor; par = floor 1; solver agrees (optimum <= solution)
+ok 297 - World 4 solutions win on every floor; par = floor 1; solver agrees (optimum <= solution)
+  ---
+  duration_ms: 397.144094
+  ...
+# Subtest: on the reach-only mazes, A* (paths.js) and the full-rules solver give the same optimum
+ok 298 - on the reach-only mazes, A* (paths.js) and the full-rules solver give the same optimum
+  ---
+  duration_ms: 7.589397
+  ...
+# Subtest: floors defeat fixed routes (4-5 floors share a start row, so only some routes fail there)
+ok 299 - floors defeat fixed routes (4-5 floors share a start row, so only some routes fail there)
+  ---
+  duration_ms: 162.123559
+  ...
+# Subtest: each idea is needed: the simpler strategy fails
+ok 300 - each idea is needed: the simpler strategy fails
+  ---
+  duration_ms: 6.188551
+  ...
+# Subtest: 4-5 really uses its turn register (memory locked → rejected)
+ok 301 - 4-5 really uses its turn register (memory locked → rejected)
+  ---
+  duration_ms: 0.868944
+  ...
+# Subtest: World 4 keeps all World 3 blocks once def and memory return, and follows World 3
+ok 302 - World 4 keeps all World 3 blocks once def and memory return, and follows World 3
+  ---
+  duration_ms: 0.261398
+  ...
+# Subtest: World 5: valid crew levels; shipped programs win every floor at par
+ok 303 - World 5: valid crew levels; shipped programs win every floor at par
+  ---
+  duration_ms: 42.67693
+  ...
+# Subtest: World 5: every robot is needed (any one program emptied fails)
+ok 304 - World 5: every robot is needed (any one program emptied fails)
+  ---
+  duration_ms: 8.952187
+  ...
+# Subtest: World 5: levels 5-5..5-8 are three-robot crews named Pip, Bolt, Cog
+ok 305 - World 5: levels 5-5..5-8 are three-robot crews named Pip, Bolt, Cog
+  ---
+  duration_ms: 0.526173
+  ...
+# Subtest: World 5: attempts without waiting / signals fail
+ok 306 - World 5: attempts without waiting / signals fail
+  ---
+  duration_ms: 1.992742
+  ...
+1..306
+# tests 306
+# suites 0
+# pass 306
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10368.148516

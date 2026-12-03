@@ -490,6 +490,7 @@ python3 -m pip install matplotlib pillow      # optional, only for tools/make-me
    node scripts/check-docs.mjs       # doc links/anchors/paths valid; every Cog word documented + in-game help
    node scripts/verify-levels.mjs    # proves every level/floor solvable (add --quick for a ~15 s run)
    ```
+   All 306 tests and every check pass — see [full test results](docs/TEST_RESULTS.md).
    If `node --test` complains about the syntax or the flag, your Node is older
    than 18 — upgrade it.
 
