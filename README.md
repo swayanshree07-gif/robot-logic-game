@@ -16,46 +16,20 @@ its `repeat 4`).*
 
 **Docs:** [Cog language reference](docs/cog-reference.md) ·
 [Level design guide](docs/level-design.md) · [Tick order](docs/ticks.md) ·
-[Par table](docs/par-table.md). In the game, **? Help** (or the `?` key)
-shows a quick reference of every command, sensor and key.
+[Par table](docs/par-table.md) · [Release checklist](docs/release-checklist.md).
+In the game, **? Help** (or the `?` key) shows a quick reference of every
+command, sensor and key.
 
-## Run it
-No build step, no dependencies. ES modules need to be served over HTTP:
+**Results:** all 40 levels in 5 worlds are proved solvable (BFS solver plus
+the shipped solutions on all 92 test floors), and `node --test test/` covers
+the language, VM, world, levels, saving, sound, editors and the Lab.
+Known limitations: Share/Import are unit-tested and screenshot-checked but not
+yet tried by hand in a real browser; win confetti doesn't show in headless
+screenshots; 4 crew floors in World 5 are proved by their shipped solution,
+not by a solver optimum (the search is capped).
 
-```sh
-timeout 600 python3 -m http.server 8000   # then open http://localhost:8000
-```
+### Playing
 
-## Test it
-Requires Node 18+.
-
-```sh
-node --test test/                 # parser, VM, world, runner, debugger, errors, every level's solution, solver
-FUZZ_SEED=7 FUZZ_N=3000 node --test test/fuzz.test.js   # longer fuzz run with another seed
-node scripts/check-static.mjs     # browser files/imports exist and parse
-node scripts/check-docs.mjs       # doc links/anchors/paths valid; every Cog word documented + in-game help
-node scripts/verify-levels.mjs    # proves every level/floor solvable (BFS optimum, crew joint search; --quick ~15 s)
-node scripts/demo.mjs             # scripted terminal walkthrough: one level per world, share code, solver proof
-node scripts/level-report.mjs     # per-world table: optimum, par, solution steps/size, battery, new commands (--md for Markdown)
-UPDATE_SNAPSHOTS=1 node --test test/errors.test.js   # regenerate error-message snapshots
-scripts/screenshots.sh            # headless-Firefox smoke shots -> .tmp/shots/ (optional)
-```
-Error-message wording is pinned by `test/snapshots/errors.snap.txt`; after an
-intentional change, regenerate it and review the diff.
-
-Dev URL parameters (handy for scripted screenshots): `?level=N` opens level N
-(position in the full list: 1–8 World 1, 9–16 World 2, … 33–40 World 5); `?id=proto-8` opens
-any level by id, including the old prototype fixtures (every tool unlocked);
-`&code=...` (URL-encoded) loads that program; `&run=1` takes one step,
-`&run=all` runs it instantly (finished before the first paint); `&solve=1` runs
-the level's known solution; `&bp=2,5` sets breakpoints; `&mode=blocks` opens
-the block editor; `&floor=3` watches test floor 3; `&map=1` opens the map;
-`&hint=1` / `&hint=2` opens the text / route hint; `&cb=1` turns on R/Y/B paint labels;
-`&settings=1` opens the settings menu; `&help=1` opens the help dialog.
-Dev URLs ignore level locks; with no parameters the game starts on the map. `scripts/screenshots.sh
-blocks calib` takes only the named shots.
-
-## Playing
 ![Factory map with five worlds](docs/media/map.png)
 
 *The factory map after winning 1-1 and 2-1: stars per level, locks, Continue.*
@@ -105,6 +79,8 @@ Pick a level, write Pip's program, then **Run** (Ctrl+Enter; becomes Pause),
 The running line is highlighted in the editor; errors get a red gutter mark and
 the offending text is selected. A banner reports the result and offers the next
 level after a win. Tab / Shift+Tab indent, Enter keeps indentation.
+
+### Saving, sound and editors
 
 **Saving:** progress lives in one versioned localStorage record,
 `ferrolab.save` (`src/game/save.js`): best record per level, drafts,
@@ -192,7 +168,7 @@ walls in 3/4 view with pipes, charging-pad goals, purple bins, gear parts, and
 Pip with four facing sprites. Pip glides between tiles, hops when turning and
 lurches when bumping a wall; with `prefers-reduced-motion` it snaps instead.
 
-## Cog in 30 seconds
+### Cog in 30 seconds
 Full reference: [docs/cog-reference.md](docs/cog-reference.md).
 ```
 # comments start with #
@@ -265,7 +241,7 @@ Runs stop with a clear reason when Pip bumps a wall, recurses more than 64
 calls deep, loops without acting, repeats exactly the same situation (provable
 infinite loop), or uses up the 2000-step battery.
 
-## Level format (v1)
+### Level format (v1)
 Levels are plain JSON-compatible objects (`src/world/level.js` validates them,
 fills defaults and round-trips JSON):
 ```js
@@ -297,7 +273,7 @@ bins, all or `count`); a list means all at once. `tools` restricts the commands
 on a level; using a locked one gives a positioned error. Validation catches
 unreachable goals/parts/bins, unknown fields, bad counts, oversize maps, etc.
 
-## Levels
+### The 40 levels
 Levels are grouped into worlds (`src/game/levels.js` → `WORLDS`, `LEVELS`).
 - **World 1 "Boot Sequence"** (`src/game/worlds/w1.js`, 8 levels, no sensors):
   1-1 Wake-Up Call (`move N`), 1-2 Locker Corner (turns), 1-3 About Face
@@ -380,7 +356,7 @@ unchanged and still wins, and can be built from its level's own tile tray. Par f
 
 </details>
 
-## Layout
+### Repository layout
 Architecture: pure logic modules (tested by `node --test`) under a thin
 browser layer.
 
@@ -459,16 +435,89 @@ flowchart TD
 - `src/game/hints.js` — hint tiers, route hint (solver plan → trail), story beats
 - `test/` — `node --test` suites; `scripts/` — check scripts
 
-## Status
-**v1.0, complete.** All 40 levels in 5 worlds are proved solvable (BFS solver
-plus shipped solutions on all 92 test floors), and `node --test test/` covers
-the language, VM, world, levels, saving, sound, editors and the Lab.
-`node scripts/demo.mjs` gives a scripted walkthrough; the
-[release checklist](docs/release-checklist.md) lists the final checks.
-README media in `docs/media/` is regenerated with `tools/capture-media.sh`
-then `python3 tools/make-media.py` (needs Firefox, matplotlib, Pillow).
+## System requirements
 
-**Known limitations:** Share/Import are unit-tested and screenshot-checked but
-not yet tried by hand in a real browser; win confetti doesn't show in headless
-screenshots; 4 crew floors in World 5 are proved by their shipped solution, not
-by a solver optimum (search capped).
+- **OS:** any OS with a modern browser; developed and tested on Linux
+  (Ubuntu-family, kernel 7.x). macOS and Windows should work the same since
+  nothing is OS-specific except the optional `scripts/screenshots.sh` (bash).
+- **CPU/RAM/GPU:** anything that runs a current browser. No GPU needed
+  (2D canvas). `node scripts/verify-levels.mjs` without `--quick` is the
+  heaviest task (a full BFS search); use `--quick` on slow machines.
+- **Disk:** about 3 MB for the repository.
+- **Browser:** a current Firefox, Chrome/Chromium, Edge or Safari with ES
+  module and canvas support. WebAudio is optional: without it the game is
+  silent. localStorage is optional: without it the game still plays but the
+  map says progress isn't being saved.
+- **Python 3** (tested with 3.12) — only to serve the files over HTTP
+  (browsers block ES modules from `file://`). Any other static server works too.
+- **Node.js 18 or newer** (tested with 18.19) — only for tests and the check
+  scripts. No npm packages are needed (`package.json` has no dependencies).
+- **Optional:** `firefox` for `scripts/screenshots.sh` and
+  `tools/capture-media.sh`; `matplotlib` and `Pillow` for
+  `tools/make-media.py`. Without them only those media scripts fail.
+
+On Debian/Ubuntu:
+```sh
+sudo apt install python3 nodejs firefox       # check: node -v must print v18 or newer
+python3 -m pip install matplotlib pillow      # optional, only for tools/make-media.py
+```
+
+## How to run
+
+1. **Clone** the repository:
+   ```sh
+   git clone https://github.com/swayanshree07-gif/robot-logic-game.git
+   cd robot-logic-game
+   ```
+2. **Install:** nothing to install or build. Optionally check your versions:
+   ```sh
+   python3 --version && node -v
+   ```
+3. **Start a local web server** in the project folder (stops itself after
+   10 minutes; same as `npm run serve`):
+   ```sh
+   timeout 600 python3 -m http.server 8000
+   ```
+   If port 8000 is busy, use another one (e.g. `8080`) and change the URL.
+4. **Open <http://localhost:8000>.** You should see the factory map with five
+   worlds; click the first level, write a program in the editor and press
+   **Run** (Ctrl+Enter). If the page is blank, you probably opened
+   `index.html` directly as a file — use the server URL instead.
+5. **Run the tests and checks** (all should pass):
+   ```sh
+   node --test test/                 # parser, VM, world, runner, debugger, errors, every level's solution, solver
+   node scripts/check-static.mjs     # browser files/imports exist and parse
+   node scripts/check-docs.mjs       # doc links/anchors/paths valid; every Cog word documented + in-game help
+   node scripts/verify-levels.mjs    # proves every level/floor solvable (add --quick for a ~15 s run)
+   ```
+   If `node --test` complains about the syntax or the flag, your Node is older
+   than 18 — upgrade it.
+
+### Other things you can do
+```sh
+node scripts/demo.mjs             # scripted terminal walkthrough: one level per world, share code, solver proof
+node scripts/level-report.mjs     # per-world table: optimum, par, solution steps/size, battery, new commands (--md for Markdown)
+FUZZ_SEED=7 FUZZ_N=3000 node --test test/fuzz.test.js   # longer fuzz run with another seed
+UPDATE_SNAPSHOTS=1 node --test test/errors.test.js      # regenerate error-message snapshots
+scripts/screenshots.sh            # headless-Firefox smoke shots -> .tmp/shots/ (optional, needs firefox)
+```
+Error-message wording is pinned by `test/snapshots/errors.snap.txt`; after an
+intentional change, regenerate it and review the diff. `scripts/screenshots.sh
+blocks calib` takes only the named shots. README media in `docs/media/` is
+regenerated with `tools/capture-media.sh` then `python3 tools/make-media.py`
+(needs Firefox, matplotlib, Pillow).
+
+<details><summary>Dev URL parameters</summary>
+
+Dev URL parameters (handy for scripted screenshots): `?level=N` opens level N
+(position in the full list: 1–8 World 1, 9–16 World 2, … 33–40 World 5); `?id=proto-8` opens
+any level by id, including the old prototype fixtures (every tool unlocked);
+`&code=...` (URL-encoded) loads that program; `&run=1` takes one step,
+`&run=all` runs it instantly (finished before the first paint); `&solve=1` runs
+the level's known solution; `&bp=2,5` sets breakpoints; `&mode=blocks` opens
+the block editor; `&floor=3` watches test floor 3; `&map=1` opens the map;
+`&hint=1` / `&hint=2` opens the text / route hint; `&cb=1` turns on R/Y/B paint labels;
+`&settings=1` opens the settings menu; `&help=1` opens the help dialog.
+Dev URLs ignore level locks; with no parameters the game starts on the map.
+
+</details>
