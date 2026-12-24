@@ -1,7 +1,7 @@
 // World map model: which levels are open, star totals, where to continue.
 // Pure: takes the worlds and a "won/stars" lookup (normally a SaveStore).
 //
-// Unlock rule (decided Day 9 session): levels open in play order, but the player may
+// Unlock rule: levels open in play order, but the player may
 // have up to OPEN_AHEAD unsolved levels open at once, so one stuck puzzle never
 // blocks the game. A level that has been won always stays open. Worlds aren't
 // gated separately: a world opens when its first level does.

@@ -1,4 +1,4 @@
-// Path planning on the factory grid (PLAN Day 16).
+// Path planning on the factory grid.
 //
 // Two planners, both pure and independent of the VM:
 // - `distanceField(world, targets)`: multi-source BFS from the targets outward.

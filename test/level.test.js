@@ -1,4 +1,4 @@
-// Day 3: level format v1, win rules, tool allow-lists, richer runLevel results.
+// Level format v1, win rules, tool allow-lists, richer runLevel results.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

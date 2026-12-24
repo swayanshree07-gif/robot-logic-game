@@ -4,7 +4,7 @@
 //
 //   WORLDS      worlds in play order: { id, name, blurb, levels }
 //   LEVELS      every playable level, flattened in play order (what the UI lists)
-//   PROTOTYPES  the Day 1-3 prototype levels; still used as test fixtures, and the
+//   PROTOTYPES  the prototype levels; still used as test fixtures, and the
 //               sensor ones stay playable in "Prototype Bay" until Worlds 2+ replace them
 //   ALL_LEVELS  LEVELS plus prototypes that aren't playable (for level-wide tests)
 import { WORLD1 } from './worlds/w1.js';

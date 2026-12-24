@@ -21,7 +21,7 @@ export function scoreRun(run, par) {
   return { stars: won ? 1 + steps.ok + size.ok : 0, steps, size };
 }
 
-// --- Medals (Day 21) ---
+// --- Medals ---
 // Each metric (steps, size) earns its own medal for a winning run:
 //   gold   value <= par
 //   silver value <= 1.5 * par
@@ -43,7 +43,7 @@ export const betterMedal = (a, b) => ((RANK[a] || 0) >= (RANK[b] || 0) ? a || nu
 
 /**
  * Medals for a stored best record against the level's par: { steps, size } (null if not won).
- * Uses the best values (bestSteps/bestSize) when known; records from before Day 21
+ * Uses the best values (bestSteps/bestSize) when known; older records
  * only have booleans, so a kept par flag counts as gold and a plain win as bronze.
  */
 export function recordMedals(best, par) {

@@ -1,4 +1,4 @@
-// Day 8: functions polish (recursion, call counts, function panel data, lint
+// Functions polish (recursion, call counts, function panel data, lint
 // warnings) and par scores / stars.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

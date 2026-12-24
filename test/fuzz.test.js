@@ -1,4 +1,4 @@
-// Seeded fuzz tests (Day 27): random and mutated inputs must never crash the
+// Seeded fuzz tests: random and mutated inputs must never crash the
 // parser, the VM/runner or the share-code decoder with anything but their own
 // documented error types, and must always terminate. Seeds are fixed so a
 // failure reproduces; set FUZZ_SEED / FUZZ_N to explore further.

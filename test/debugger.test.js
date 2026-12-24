@@ -125,7 +125,7 @@ test('session: Step from the start passes a breakpoint on the first line', () =>
   assert.equal(s.view().ticks, 2);
 });
 
-// --- step over / step out / inspector (Day 6) ---
+// --- step over / step out / inspector ---
 const NEST = [
   'hop',        // 1
   'move',       // 2

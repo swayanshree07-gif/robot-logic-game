@@ -1,5 +1,5 @@
 // Level editor model: a pure reducer over a draft level, with undo/redo.
-// No DOM. The editor UI (Day 23) dispatches actions and renders `state.level`.
+// No DOM. The editor UI dispatches actions and renders `state.level`.
 //
 // state = {
 //   level,    // draft level (level format v1, see src/world/level.js); may be invalid
@@ -23,7 +23,7 @@
 //   addFloor                 copy of the edited map becomes a new test floor (selected)
 //   removeFloor {index}      index >= 1
 //   selectFloor {index}      0..floors; part of undo history but does not clear `solved`
-//   markSolved               the current draft was won in test-play (Day 23)
+//   markSolved               the current draft was won in test-play
 //   undo  redo
 // Robots are numbered in reading order (as in parseMap). After a main-map edit the
 // per-robot fields (`robots`, `solutions`/`solution`) follow each start by position.
@@ -269,5 +269,5 @@ export const applyAll = (state, actions) => actions.reduce(editorReducer, state)
 export const canUndo = (s) => s.past.length > 0;
 export const canRedo = (s) => s.future.length > 0;
 
-/** Problems with the draft (no solution needed yet; test-play proves it on Day 23). */
+/** Problems with the draft (no solution needed yet; test-play proves it). */
 export const editorProblems = (state) => validateLevel(state.level, { requireSolution: false });

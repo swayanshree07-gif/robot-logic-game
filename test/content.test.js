@@ -1,4 +1,4 @@
-// Content lint (Day 26): every world has a story, every level a brief and a
+// Content lint: every world has a story, every level a brief and a
 // hint, and the hint helpers give a route that really wins on solo levels.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

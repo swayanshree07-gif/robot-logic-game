@@ -1,7 +1,7 @@
 // Custom levels made in the level editor: test-play gating and a small library
 // kept in localStorage. Pure logic (storage is injected), no DOM.
 //
-// Rule: a draft can only be shared (Day 24 share codes) once it is valid AND its
+// Rule: a draft can only be shared (share codes) once it is valid AND its
 // stored solution(s) won on every floor in test-play since the last edit.
 // The reducer clears `solved` on every level edit, so this stays honest.
 
