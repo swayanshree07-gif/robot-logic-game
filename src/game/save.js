@@ -10,7 +10,7 @@
 //     last:     <level id> | null                               last level opened
 //   }
 //
-// Before Day 11 the page kept loose keys (`ferrolab.best.<id>`, `ferrolab.stars.<id>`,
+// Older versions of the page kept loose keys (`ferrolab.best.<id>`, `ferrolab.stars.<id>`,
 // `ferrolab.draft.<id>`, `ferrolab.bp.<id>`, `ferrolab.speed`, `ferrolab.mode`). The first
 // load without a save imports them once (`legacy` keeps an old star count, since a bare
 // count can't say which par was met). Old keys are left in place, never deleted.
@@ -67,7 +67,7 @@ function safeGet(storage, key) {
   try { return storage.getItem(key); } catch { return null; }
 }
 
-/** Every `ferrolab.*` key from before Day 11, as a v1 save (empty if there are none). */
+/** Every `ferrolab.*` key from older versions, as a v1 save (empty if there are none). */
 export function importLegacy(storage) {
   const s = emptySave();
   let keys = [];

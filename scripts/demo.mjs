@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Day 30 scripted demo: a terminal walkthrough of the whole game without a browser.
+// Scripted demo: a terminal walkthrough of the whole game without a browser.
 // For one level per world it shows the brief, the map, the known Cog program,
 // runs it and scores it; then it round-trips a level through a share code and
 // finishes with the solver proof for those levels. Exits 1 if any step fails.

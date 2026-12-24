@@ -35,7 +35,7 @@ Events added to `world.log`: `belt` (Pip carried), `carry` (a part moved),
 `door` (`open: true|false`), and `drop` with `belt: true` for belt deliveries.
 They drive the sounds (`belt`, `door` cues) like the other events.
 
-## Crews (several robots, Day 16)
+## Crews (several robots)
 
 Maps may hold up to 4 robot starts when run by the crew runner (`src/game/crew.js`);
 robots are numbered in reading order (top row first, then left to right). Each robot
@@ -53,7 +53,7 @@ A robot whose program ends stands still; the run fails once all programs have en
 The battery (`maxSteps`) counts rounds. Loop detection covers the world plus all VMs.
 One-robot levels still use `Runner` and are unchanged.
 
-## Debugging crews (Day 18)
+## Debugging crews
 The play screen runs a crew one round per Step. The editor shows one robot's
 program at a time (tabs); breakpoints and the call-stack panel follow that
 robot. Breakpoints are checked between rounds: the run pauses before a round
@@ -63,7 +63,7 @@ pausing, because rounds are never split. Step Over / Step Out step one round /
 run on. When a run ends with an error, the editor switches to the robot that
 caused it.
 
-## Signals (Day 17)
+## Signals
 
 `send NAME` adds one pending NAME signal to a pool shared by the crew; it takes no
 step. `wait NAME` uses one up and carries on in the same round, or, if none is

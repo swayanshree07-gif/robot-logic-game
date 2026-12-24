@@ -1,4 +1,4 @@
-// Solvability proof for levels (Day 25). For every floor of a level:
+// Solvability proof for levels. For every floor of a level:
 //   1. search for the optimum with the real World rules: solve() for one
 //      robot, solveCrew() (joint-state BFS, signals ignored) for crews; if
 //      the search ends without a win and without hitting its state cap, it

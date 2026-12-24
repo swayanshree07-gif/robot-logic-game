@@ -624,7 +624,7 @@ if (sharedCode) {
   history.replaceState(null, '', location.pathname + '#lab');
 } else if (location.hash === '#lab') openLab();
 
-// --- Day 28: motion settings, level fade-in, win confetti ---------------
+// --- Motion settings, level fade-in, win confetti ---------------
 const motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 var reduceMotion = Boolean(save.setting('reduceMotion', motionQuery?.matches ?? false));
 var confettiOn = Boolean(save.setting('confetti', true));
@@ -692,7 +692,7 @@ function celebrate(stars) {
 applyMotion();
 if (params.get('settings') === '1') $('settings').open = true;
 
-// --- Day 29: in-game help dialog (? button / ? key) ----------------------
+// --- In-game help dialog (? button / ? key) ----------------------
 const helpDlg = $('help');
 $('help-body').innerHTML = helpHtml();
 const openHelp = () => { if (!helpDlg.open) helpDlg.showModal(); };

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Docs check (Day 29): every relative Markdown link in README.md and docs/*.md
+// Docs check: every relative Markdown link in README.md and docs/*.md
 // points at an existing file (and an existing heading, for #anchors); every
 // `backticked/path.js`-style source path mentioned exists; and every Cog
 // command, sensor and keyword is explained in docs/cog-reference.md and in

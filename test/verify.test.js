@@ -1,4 +1,4 @@
-// Day 25: automated solver check — every level (and every floor) is provably
+// Automated solver check — every level (and every floor) is provably
 // solvable; joint-state crew solver basics; the verifier catches bad levels.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
