@@ -5,7 +5,7 @@
   "description": "Original browser puzzle game: program a robot with the Cog language.",
   "type": "module",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "serve": "timeout 600 python3 -m http.server 8000"
   }
 }

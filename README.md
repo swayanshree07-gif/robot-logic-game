@@ -23,7 +23,7 @@ In the game, **? Help** (or the `?` key) shows a quick reference of every
 command, sensor and key.
 
 **Results:** all 40 levels in 5 worlds are proved solvable (BFS solver plus
-the shipped solutions on all 92 test floors), and `node --test test/` covers
+the shipped solutions on all 92 test floors), and `node --test` covers
 the language, VM, world, levels, saving, sound, editors and the Lab.
 Known limitations: Share/Import are unit-tested and screenshot-checked but not
 yet tried by hand in a real browser; win confetti doesn't show in headless
@@ -487,7 +487,7 @@ python3 -m pip install matplotlib pillow      # optional, only for tools/make-me
    `index.html` directly as a file — use the server URL instead.
 5. **Run the tests and checks** (all should pass):
    ```sh
-   node --test test/                 # parser, VM, world, runner, debugger, errors, every level's solution, solver
+   node --test                       # parser, VM, world, runner, debugger, errors, every level's solution, solver
    node scripts/check-static.mjs     # browser files/imports exist and parse
    node scripts/check-docs.mjs       # doc links/anchors/paths valid; every Cog word documented + in-game help
    node scripts/verify-levels.mjs    # proves every level/floor solvable (add --quick for a ~15 s run)
