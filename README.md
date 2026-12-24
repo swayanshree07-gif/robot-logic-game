@@ -1,5 +1,7 @@
 # Night Shift at Ferrolab
 
+[![tests](https://github.com/swayanshree07-gif/robot-logic-game/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/swayanshree07-gif/robot-logic-game/actions/workflows/tests.yml)
+
 An original browser puzzle game. You program **Pip**, a small maintenance robot
 working the night shift in the Ferrolab robotics factory, using **Cog** — a tiny
 line-based command language — to solve grid puzzles. It has 40 levels in 5
