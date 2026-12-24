@@ -42,7 +42,7 @@ command.
 ## Checks every level must pass
 | Check | Command |
 |---|---|
-| validates (reachable goals, sizes, fields) and solution wins on every floor | `node --test test/` |
+| validates (reachable goals, sizes, fields) and solution wins on every floor | `node --test` |
 | solvable, par not below the proven optimum | `node scripts/verify-levels.mjs` (`--quick` ≈ 15 s) |
 | optimum / par / size table, nothing flagged `!!` | `node scripts/level-report.mjs --md` |
 | brief + distinct hint, no TODO, story beats in place | `test/content.test.js` |
